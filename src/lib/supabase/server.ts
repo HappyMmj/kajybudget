@@ -1,5 +1,6 @@
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
+import { cache } from 'react'
 import { Database } from '@/types/database.types'
 
 export async function createClient() {
@@ -26,3 +27,20 @@ export async function createClient() {
     }
   )
 }
+
+export const getCurrentUserProfile = cache(async () => {
+  const supabase = await createClient()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+
+  if (!user) return { user: null, profile: null }
+
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('full_name, currency, theme')
+    .eq('id', user.id)
+    .single()
+
+  return { user, profile }
+})
