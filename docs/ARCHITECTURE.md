@@ -81,7 +81,25 @@ L'authentification repose sur la table interne `auth.users` de Supabase. Les don
 
 ---
 
-## 4. Journal d'avancement
-* [x] **Étape 1 :** Initialisation Next.js (`--src-dir`, TypeScript, Tailwind) et liaison Supabase CLI (`kajybudget-db`).
+## 4. Architecture du Code (`src/`)
+* **`src/app/(auth)/`** : Routes publiques d'authentification (`/login`, `/reset-password`).
+* **`src/app/auth/callback/`** : Route API serveur échangeant le code email PKCE contre une session active.
+* **`src/app/(dashboard)/`** : Espace privé protégé par le middleware (Sidebar commune + 6 écrans).
+* **`src/components/auth/`** : Composants clients modulaires (`AuthTabs`, `LoginForm`, `RegisterForm`, `ForgotPasswordForm`).
+* **`src/lib/supabase/`** : Clients SSR séparés (`client.ts` navigateur, `server.ts` serveur, `middleware.ts` protection de session).
+
+---
+
+## 5. Journal d'avancement
+* [x] **Étape 1 :** Initialisation Next.js 16 (`--src-dir`, TypeScript, Tailwind v4) et liaison Supabase CLI (`kajybudget-db`).
 * [x] **Étape 2 :** Migration initiale `init_kajybudge_schema.sql` poussée en production et génération de `src/types/database.types.ts`.
-* [ ] **Étape 3 :** Installation des dépendances (`@supabase/ssr`, `@supabase/supabase-js`, `lucide-react`) et configuration des clients Supabase + Middleware.
+* [x] **Étape 3 :** Installation des dépendances (`@supabase/ssr`, `@supabase/supabase-js`, `lucide-react`) et configuration des clients Supabase + Middleware.
+* [x] **Étape 4 :** Interface d'authentification modulaire (`/login`, `/auth/callback`) et validation du trigger SQL de création de profil/catégories.
+* [x] **Étape 5 :** Layout protégé `(dashboard)` (Sidebar, Déconnexion, Dark mode Tailwind v4 via `profiles.theme`, `StatCard`, `ThemeToggle` et `/dashboard` dynamique avec `await connection()`).
+* [ ] **Étape 6 :** Module Catégories (`/categories`) — CRUD complet (Dépenses & Revenus).
+* [ ] **Étape 7 :** Module Transactions (`/transactions`) — Historique, filtres et modale CRUD.
+* [ ] **Étape 8 :** Module Budgets (`/budgets`) — Plafonds mensuels et barres de progression.
+* [ ] **Étape 9 :** Module Statistiques (`/statistiques`) — Graphiques comparatifs sur 6 mois.
+* [ ] **Étape 10 :** Module Paramètres (`/parametres`) — Profil, devise `MGA`, thème et export CSV.
+
+
