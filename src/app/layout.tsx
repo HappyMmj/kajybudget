@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "KajyBudge — Suivi de Budget Personnel",
+  title: "KajyBudge",
   description: "Gérez vos revenus, dépenses et budgets mensuels",
 };
 
