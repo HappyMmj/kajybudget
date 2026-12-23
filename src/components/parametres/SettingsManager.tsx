@@ -130,7 +130,7 @@ export default function SettingsManager({
   }
 
   return (
-    <div className="space-y-6 max-w-4xl">
+    <div className="space-y-6 ">
       {/* En-tête */}
       <div>
         <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
@@ -141,6 +141,7 @@ export default function SettingsManager({
         </p>
       </div>
 
+    <div className='space-y-6 ml-[7%] mr-[10%]'>
       {/* CARTE 1 : Profil Utilisateur */}
       <form
         onSubmit={handleSaveProfile}
@@ -385,6 +386,7 @@ export default function SettingsManager({
         isOpen={passwordModalOpen}
         onClose={() => setPasswordModalOpen(false)}
       />
+    </div>
     </div>
   )
 }

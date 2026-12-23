@@ -71,25 +71,25 @@ export default function Sidebar({ userName }: SidebarProps) {
 
       {/* Sidebar principale */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-56 bg-white dark:bg-slate-900 border-r border-gray-200 dark:border-slate-800 flex flex-col justify-between transition-transform duration-200 lg:static lg:translate-x-0 ${
-          mobileOpen ? 'translate-x-0' : '-translate-x-full'
-        }`}
+        className={`fixed inset-y-0 left-0 z-40 w-56 bg-white dark:bg-slate-900 border-r border-gray-200 dark:border-slate-800 flex flex-col justify-between transition-transform duration-200 lg:static lg:translate-x-0 ${mobileOpen ? 'translate-x-0' : '-translate-x-full'
+          }`}
       >
         <div>
           {/* Logo Desktop */}
           <div className="hidden lg:flex items-center gap-3 px-6 py-5 border-b border-gray-100 dark:border-slate-800">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
               <Wallet className="h-5 w-5" />
             </div>
-            <div>
-              <span className="font-bold text-lg text-gray-900 dark:text-white block leading-none">
-                KajyBudge
+            <div className="flex flex-col justify-center">
+              <span className="font-bold text-lg text-gray-900 dark:text-white leading-tight">
+                KajyBudget
               </span>
-              <span className="text-xs text-gray-400 dark:text-slate-500">
+              <span className="text-xs text-gray-400 dark:text-slate-500 leading-tight mt-0.5">
                 Finances personnelles
               </span>
             </div>
           </div>
+
 
           {/* Liens de navigation */}
           <nav className="p-4 space-y-1">
@@ -101,18 +101,16 @@ export default function Sidebar({ userName }: SidebarProps) {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition ${
-                    isActive
+                  className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition ${isActive
                       ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400'
                       : 'text-gray-600 dark:text-slate-400 hover:bg-gray-50 dark:hover:bg-slate-800 hover:text-gray-900 dark:hover:text-white'
-                  }`}
+                    }`}
                 >
                   <Icon
-                    className={`h-5 w-5 ${
-                      isActive
+                    className={`h-5 w-5 ${isActive
                         ? 'text-emerald-600 dark:text-emerald-400'
                         : 'text-gray-400 dark:text-slate-500'
-                    }`}
+                      }`}
                   />
                   {item.label}
                 </Link>
@@ -123,14 +121,6 @@ export default function Sidebar({ userName }: SidebarProps) {
 
         {/* Profil & Déconnexion */}
         <div className="p-4 border-t border-gray-100 dark:border-slate-800">
-          <div className="px-3 py-2 mb-2">
-            <p className="text-xs text-gray-400 dark:text-slate-500">
-              Connecté en tant que
-            </p>
-            <p className="text-sm font-semibold text-gray-800 dark:text-slate-200 truncate">
-              {userName}
-            </p>
-          </div>
           <button
             onClick={handleLogout}
             className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/50 transition"
