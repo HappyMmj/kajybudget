@@ -5,7 +5,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
-import { User, Mail, Lock, Loader2, AlertCircle, CheckCircle2 } from 'lucide-react'
+import { User, Mail, Lock, Loader2, AlertCircle, CheckCircle2, Eye, EyeOff } from 'lucide-react'
 
 export default function RegisterForm() {
   const router = useRouter()
@@ -14,6 +14,8 @@ export default function RegisterForm() {
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  // Afficher le mot de passe uniquement pendant l'appui sur le bouton œil.
+  const [passwordVisible, setPasswordVisible] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [successMessage, setSuccessMessage] = useState<string | null>(null)
@@ -114,14 +116,33 @@ export default function RegisterForm() {
         <div className="relative">
           <Lock className="absolute left-3 top-2.5 h-5 w-5 text-gray-400" />
           <input
-            type="password"
+            type={passwordVisible ? 'text' : 'password'}
             required
             minLength={6}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="••••••••"
-            className="w-full rounded-lg border border-gray-300 pl-10 pr-3 py-2 text-sm text-gray-900 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+            className="w-full rounded-lg border border-gray-300 pl-10 pr-10 py-2 text-sm text-gray-900 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
           />
+          <button
+            type="button"
+            aria-label={passwordVisible ? 'Masquer le mot de passe' : 'Voir le mot de passe'}
+            aria-pressed={passwordVisible}
+            onPointerDown={() => setPasswordVisible(true)}
+            onPointerUp={() => setPasswordVisible(false)}
+            onPointerLeave={() => setPasswordVisible(false)}
+            onPointerCancel={() => setPasswordVisible(false)}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' || event.key === ' ') {
+                setPasswordVisible(true)
+              }
+            }}
+            onKeyUp={() => setPasswordVisible(false)}
+            onBlur={() => setPasswordVisible(false)}
+            className="absolute right-3 top-2.5 text-gray-400 hover:text-gray-600 focus:outline-none rounded"
+          >
+            {passwordVisible ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+          </button>
         </div>
       </div>
 
