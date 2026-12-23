@@ -1,4 +1,4 @@
-# KajyBudge — Application de Suivi de Budget Personnel
+# KajyBudget — Application de Suivi de Budget Personnel
 
 Application web fullstack moderne permettant de suivre ses revenus et ses dépenses, de fixer des limites budgétaires mensuelles par catégorie et de visualiser l'évolution de ses finances en temps réel.
 
