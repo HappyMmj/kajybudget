@@ -4,6 +4,8 @@ Application web fullstack moderne permettant de suivre ses revenus et ses dépen
 
 **Application en ligne :** [https://kajybudget.vercel.app](https://kajybudget.vercel.app)
 
+![alt text](<Screenshot From 2026-12-23 11-02-20.png>)
+
 ## Stack Technique
 
 * **Frontend & Serveur :** Next.js 16 (App Router, Server Components, Proxy), React 19, TypeScript
@@ -25,7 +27,7 @@ Application web fullstack moderne permettant de suivre ses revenus et ses dépen
 
 ### 1. Cloner le dépôt et installer les dépendances
 ```bash
-git clone <url-de-ton-depot>
+git clone https://github.com/HappyMmj/kajybudget.git
 cd kajy_budget
 npm install
 ```
@@ -58,3 +60,6 @@ Ouvrir [http://localhost:3000](http://localhost:3000) dans le navigateur.
 * **Appliquer les migrations en production :** `npx supabase db push --remote`
 * **Régénérer les types TypeScript :** `npx supabase gen types typescript --remote > src/types/database.types.ts`
 * **Vérifier le build de production :** `npm run build`
+
+## Droits d'auteur
+© 2026 — Tous droits réservés. Ce dépôt est rendu public uniquement à des fins de démonstration et d'évaluation de compétences.
