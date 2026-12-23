@@ -2,6 +2,8 @@
 
 Application web fullstack moderne permettant de suivre ses revenus et ses dépenses, de fixer des limites budgétaires mensuelles par catégorie et de visualiser l'évolution de ses finances en temps réel.
 
+**Application en ligne :** [https://kajybudget.vercel.app](https://kajybudget.vercel.app)
+
 ## Stack Technique
 
 * **Frontend & Serveur :** Next.js 16 (App Router, Server Components, Proxy), React 19, TypeScript
@@ -52,7 +54,6 @@ Ouvrir [http://localhost:3000](http://localhost:3000) dans le navigateur.
 
 * **Architecture & Règles de gestion :** [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md)
 * **Authentification, Sessions & JWT :** [`docs/AUTHENTIFICATION_ET_SESSIONS.md`](./docs/AUTHENTIFICATION_ET_SESSIONS.md)
-* **Maquettes :** [`docs/wireframe/`](./docs/wireframe/)
 * **Créer une nouvelle migration SQL :** `npx supabase migration new <nom_migration>`
 * **Appliquer les migrations en production :** `npx supabase db push --remote`
 * **Régénérer les types TypeScript :** `npx supabase gen types typescript --remote > src/types/database.types.ts`
