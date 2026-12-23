@@ -1,9 +1,10 @@
 # Architecture & Règles de Gestion — KajyBudge
 
 ## 1. Décisions Techniques
-* **Migrations versionnées :** Le schéma PostgreSQL est géré via la Supabase CLI (`supabase/migrations/`) afin de garder la base de données synchronisée avec Git et faciliter les évolutions futures.
+* **Migrations versionnées :** Le schéma PostgreSQL est géré via la Supabase CLI (`supabase/migrations/`) afin de garder la base de données synchronisée avec Git et faciliter les évolutions futures (`init_kajybudge_schema.sql`, `add_delete_user_function.sql`).
 * **Typage strict :** Les interfaces TypeScript sont générées automatiquement depuis la base de données dans `src/types/database.types.ts`.
-* **Sécurité :** Row Level Security (RLS) activé sur toutes les tables (`auth.uid() = user_id`).
+* **Sécurité :** Row Level Security (RLS) activé sur toutes les tables (`auth.uid() = user_id`), complété par une fonction RPC `delete_own_account()` (`SECURITY DEFINER`) permettant à l'utilisateur de supprimer son propre compte en cascade.
+* **Optimisation SSR :** Mise en cache de la requête utilisateur/profil par cycle de rendu via `React.cache` (`getCurrentUserProfile` dans `src/lib/supabase/server.ts`) et rendu dynamique explicite (`await connection()`).
 
 ---
 
@@ -58,7 +59,7 @@ L'authentification repose sur la table interne `auth.users` de Supabase. Les don
 
 ### 1. Utilisateurs et Profils (`auth.users` ↔ `profiles`)
 * **Règle 1 :** Un utilisateur possède **un et un seul** profil (relation `1,1`), créé automatiquement lors de son inscription via un Trigger SQL (`on_auth_user_created`) sur `auth.users`, avec `MGA` comme devise par défaut et 4 catégories initiales (*Alimentation*, *Transport*, *Logement*, *Salaire*).
-* **Règle 2 :** La suppression d'un compte utilisateur entraîne la suppression en cascade (`ON DELETE CASCADE`) de son profil, de ses catégories, de ses transactions et de ses budgets.
+* **Règle 2 :** La suppression d'un compte utilisateur (via la fonction RPC `delete_own_account`) entraîne la suppression en cascade (`ON DELETE CASCADE`) de son profil, de ses catégories, de ses transactions et de ses budgets.
 
 ### 2. Catégories (`categories`)
 * **Règle 3 :** Une catégorie appartient à un seul utilisateur et possède un type strict : soit une dépense (`expense`), soit un revenu (`income`).
@@ -82,11 +83,23 @@ L'authentification repose sur la table interne `auth.users` de Supabase. Les don
 ---
 
 ## 4. Architecture du Code (`src/`)
-* **`src/app/(auth)/`** : Routes publiques d'authentification (`/login`, `/reset-password`).
+* **`src/app/(auth)/`** : Routes publiques d'authentification (`/login`).
 * **`src/app/auth/callback/`** : Route API serveur échangeant le code email PKCE contre une session active.
-* **`src/app/(dashboard)/`** : Espace privé protégé par le middleware (Sidebar commune + 6 écrans).
-* **`src/components/auth/`** : Composants clients modulaires (`AuthTabs`, `LoginForm`, `RegisterForm`, `ForgotPasswordForm`).
-* **`src/lib/supabase/`** : Clients SSR séparés (`client.ts` navigateur, `server.ts` serveur, `middleware.ts` protection de session).
+* **`src/app/(dashboard)/`** : Espace privé protégé par le middleware (`layout.tsx` + 6 écrans : `/dashboard`, `/transactions`, `/budgets`, `/categories`, `/statistiques`, `/parametres`).
+* **`src/components/`** : Composants modulaires découpés par domaine :
+  * `auth/` : `AuthTabs`, `LoginForm`, `RegisterForm`, `ForgotPasswordForm`.
+  * `layout/` : `Sidebar` (navigation responsive + déconnexion).
+  * `ui/` : `StatCard`, `ThemeToggle` (composants réutilisables).
+  * `categories/` : `CategoriesManager`, `CategoryModal`.
+  * `transactions/` : `TransactionsManager`, `TransactionDrawer`.
+  * `budgets/` : `BudgetsManager`, `BudgetModal`.
+  * `statistiques/` : `StatisticsManager`, `IncomeExpenseChart`, `NetBalanceChart`.
+  * `parametres/` : `SettingsManager`, `ChangePasswordModal`.
+* **`src/lib/`** :
+  * `supabase/` : Clients SSR séparés (`client.ts`, `server.ts`, `middleware.ts`).
+  * `category-icons.ts` : Mapping centralisé des icônes et couleurs de catégories.
+  * `export-csv.ts` : Utilitaire partagé d'export CSV (UTF-8 BOM, séparateur `;`).
+* **`src/types/database.types.ts`** : Types TypeScript générés depuis PostgreSQL.
 
 ---
 
@@ -96,10 +109,8 @@ L'authentification repose sur la table interne `auth.users` de Supabase. Les don
 * [x] **Étape 3 :** Installation des dépendances (`@supabase/ssr`, `@supabase/supabase-js`, `lucide-react`) et configuration des clients Supabase + Middleware.
 * [x] **Étape 4 :** Interface d'authentification modulaire (`/login`, `/auth/callback`) et validation du trigger SQL de création de profil/catégories.
 * [x] **Étape 5 :** Layout protégé `(dashboard)` (Sidebar, Déconnexion, Dark mode Tailwind v4 via `profiles.theme`, `StatCard`, `ThemeToggle` et `/dashboard` dynamique avec `await connection()`).
-* [ ] **Étape 6 :** Module Catégories (`/categories`) — CRUD complet (Dépenses & Revenus).
-* [ ] **Étape 7 :** Module Transactions (`/transactions`) — Historique, filtres et modale CRUD.
-* [ ] **Étape 8 :** Module Budgets (`/budgets`) — Plafonds mensuels et barres de progression.
-* [ ] **Étape 9 :** Module Statistiques (`/statistiques`) — Graphiques comparatifs sur 6 mois.
-* [ ] **Étape 10 :** Module Paramètres (`/parametres`) — Profil, devise `MGA`, thème et export CSV.
-
-
+* [x] **Étape 6 :** Module Catégories (`/categories`) — Double panneau Dépenses/Revenus, recherche, sélecteur d'icônes et CRUD complet.
+* [x] **Étape 7 :** Module Transactions (`/transactions`) — Historique paginé, filtres combinés (recherche, catégorie, mois) et modale CRUD.
+* [x] **Étape 8 :** Module Budgets (`/budgets`) — Plafonds mensuels par catégorie, sélecteur Mois/Année, barres de progression et alertes.
+* [x] **Étape 9 :** Module Statistiques (`/statistiques`) — Graphiques SVG/CSS natifs (Revenus vs Dépenses, Solde Net), Top Catégories et export CSV.
+* [x] **Étape 10 :** Module Paramètres (`/parametres`) — Profil, devise (`MGA`/`EUR`/`USD`/`GBP`), thème Clair/Sombre, mot de passe, export CSV complet et suppression de compte (`delete_own_account`).
