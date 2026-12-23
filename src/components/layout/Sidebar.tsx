@@ -46,7 +46,7 @@ export default function Sidebar({ userName }: SidebarProps) {
     <>
       {/* En-tête Mobile */}
       <div className="lg:hidden flex items-center justify-between bg-white dark:bg-slate-900 border-b border-gray-200 dark:border-slate-800 px-4 py-0 sticky top-0 z-30">
-        <div className="flex items-center gap-2 font-bold text-gray-900 dark:text-white">
+        <div className="flex items-center gap-2 font-bold text-gray-900 dark:text-white pb-2 pt-3">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-white">
             <Wallet className="h-4 w-4" />
           </div>
